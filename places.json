@@ -1,9 +1,9 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-11-27T16:00:38.319Z",
+  "lastEntryAt": "2026-11-28T23:37:38.631Z",
   "counts": {
-    "saved": 96,
-    "automated": 66
+    "saved": 98,
+    "automated": 67
   },
   "places": [
     {
@@ -967,6 +967,26 @@
       "lastSeen": "2026-11-27"
     },
     {
+      "id": "sp_398cca520d5d5e5a",
+      "kind": "saved",
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": -43.64236,
+      "longitude": 172.70911,
+      "firstSeen": "2026-11-28",
+      "lastSeen": "2026-11-28"
+    },
+    {
+      "id": "sp_386857dcf3473e92",
+      "kind": "saved",
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": -43.80989,
+      "longitude": 172.95993,
+      "firstSeen": "2026-11-28",
+      "lastSeen": "2026-11-28"
+    },
+    {
       "id": "wb_d0f1bac828b1c256",
       "kind": "automated",
       "name": "Marathon",
@@ -1625,6 +1645,16 @@
       "longitude": 173.31007,
       "firstSeen": "2026-11-27",
       "lastSeen": "2026-11-27"
+    },
+    {
+      "id": "wb_354327e3cd0d758f",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Daily Snapshot",
+      "latitude": -43.63533,
+      "longitude": 172.74946,
+      "firstSeen": "2026-11-28",
+      "lastSeen": "2026-11-28"
     }
   ]
 }
