@@ -196,6 +196,20 @@
       "latitude": -43.811997,
       "longitude": 172.969314,
       "date": "2026-11-29"
+    },
+    {
+      "id": "ph_62e617ecbceec9bd",
+      "file": "photos/ph_62e617ecbceec9bd.jpg",
+      "latitude": -45.906467,
+      "longitude": 170.539611,
+      "date": "2026-12-01"
+    },
+    {
+      "id": "ph_b8d7abb375f69a20",
+      "file": "photos/ph_b8d7abb375f69a20.jpg",
+      "latitude": -45.819256,
+      "longitude": 170.624419,
+      "date": "2026-12-02"
     }
   ]
 }
