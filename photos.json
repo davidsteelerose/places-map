@@ -210,6 +210,34 @@
       "latitude": -45.819256,
       "longitude": 170.624419,
       "date": "2026-12-02"
+    },
+    {
+      "id": "ph_53f0fa0fe7ba6f29",
+      "file": "photos/ph_53f0fa0fe7ba6f29.jpg",
+      "latitude": 43.478447,
+      "longitude": -8.243658,
+      "date": "2025-06-13"
+    },
+    {
+      "id": "ph_2d904cfe310643ee",
+      "file": "photos/ph_2d904cfe310643ee.jpg",
+      "latitude": 43.513803,
+      "longitude": -8.157967,
+      "date": "2025-06-13"
+    },
+    {
+      "id": "ph_eda85940b4c3e5a3",
+      "file": "photos/ph_eda85940b4c3e5a3.jpg",
+      "latitude": 43.421756,
+      "longitude": -8.162122,
+      "date": "2025-06-14"
+    },
+    {
+      "id": "ph_f067e8bddb3c51ea",
+      "file": "photos/ph_f067e8bddb3c51ea.jpg",
+      "latitude": 43.402936,
+      "longitude": -8.169517,
+      "date": "2025-06-14"
     }
   ]
 }
