@@ -26,6 +26,7 @@
   #status { color:var(--dim); font-size:12px; margin-top:6px; }
   #map { height:100%; }
   .leaflet-container { background:#0b0e12; }
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin: 0 12px 28px 0; }
   .leaflet-popup-content-wrapper { background:var(--panel); color:var(--ink); border-radius:12px; }
   .leaflet-popup-tip { background:var(--panel); }
 </style>
@@ -55,7 +56,8 @@
   var rangeDays = 0;
   var RANGE_IDS = { 2: "tog-range-2d", 90: "tog-range-90", 0: "tog-range-all" };
   var layer = L.layerGroup();
-  var map = L.map("map", { zoomControl: true }).setView([20, 0], 2);
+  var map = L.map("map", { zoomControl: false }).setView([20, 0], 2);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 12,
     attribution: "&copy; OpenStreetMap"
