@@ -1,6 +1,6 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-02T02:17:50.044Z",
+  "lastEntryAt": "2026-12-02T16:00:04.174Z",
   "counts": {
     "saved": 102,
     "automated": 70
@@ -1721,10 +1721,10 @@
       "kind": "automated",
       "name": "Daily Snapshot",
       "city": "Daily Snapshot",
-      "latitude": -45.85252,
-      "longitude": 170.52804,
+      "latitude": -45.85248,
+      "longitude": 170.52808,
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-01"
+      "lastSeen": "2026-12-02"
     }
   ]
 }
