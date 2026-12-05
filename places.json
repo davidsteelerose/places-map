@@ -1,8 +1,8 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-03T16:00:03.908Z",
+  "lastEntryAt": "2026-12-04T16:00:04.172Z",
   "counts": {
-    "saved": 102,
+    "saved": 103,
     "automated": 70
   },
   "places": [
@@ -1027,6 +1027,16 @@
       "lastSeen": "2026-12-02"
     },
     {
+      "id": "sp_61828e5f5c7795d1",
+      "kind": "saved",
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": -45.85991,
+      "longitude": 170.5233,
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04"
+    },
+    {
       "id": "wb_d0f1bac828b1c256",
       "kind": "automated",
       "name": "Marathon",
@@ -1722,9 +1732,9 @@
       "name": "Daily Snapshot",
       "city": "Daily Snapshot",
       "latitude": -45.85245,
-      "longitude": 170.52816,
+      "longitude": 170.52815,
       "firstSeen": "2026-12-01",
-      "lastSeen": "2026-12-03"
+      "lastSeen": "2026-12-04"
     }
   ]
 }
