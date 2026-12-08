@@ -18,9 +18,9 @@
   .chip.saved { color:var(--saved); }
   .chip.been { color:var(--been); }
   .chip.photo { color:var(--photo); }
-  .range-row { width:100%; gap:10px; }
-  .range-end { color:var(--dim); font-size:13px; flex:0 0 auto; }
-  #range-slider { flex:1 1 120px; min-width:80px; accent-color:var(--been); height:28px; }
+  .chip.when { color:var(--dim); }
+  .chip.when.on { color:var(--ink); }
+  .leaflet-div-icon.route-arrow { background:transparent; border:none; }
   #bar .row + .row { margin-top:6px; }
   .popup-photo { width:100%; max-width:240px; height:auto; border-radius:8px; display:block; margin-top:8px; }
   #q { flex:1 1 140px; min-width:120px; background:#0b0e12; color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:8px 10px; font:inherit; font-size:16px; }
@@ -41,10 +41,10 @@
     <button type="button" class="chip photo on" id="tog-photo" aria-pressed="true">Photos</button>
     <input id="q" type="search" placeholder="Search a city or name" autocomplete="off">
   </div>
-  <div class="row range-row" role="group" aria-label="When">
-    <span class="range-end">Today</span>
-    <input id="range-slider" type="range" min="1" max="2" value="2" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="All">
-    <span class="range-end">All</span>
+  <div class="row" role="group" aria-label="When">
+    <button type="button" class="chip when on" id="tog-when-current" aria-pressed="true">Current</button>
+    <button type="button" class="chip when" id="tog-when-past" aria-pressed="false">Past</button>
+    <button type="button" class="chip when" id="tog-when-all" aria-pressed="false">All</button>
   </div>
   <div id="status">Loading…</div>
 </div>
@@ -54,7 +54,9 @@
 (function () {
   var SAVED = "#ffd166", BEEN = "#5aa9e6", PHOTO = "#e07a5f";
   var showSaved = true, showBeen = true, showPhoto = true, query = "", payload = null, photos = [];
-  var rangeDays = 0;
+  var whenMode = "current";
+  var pastCount = 1;
+  var autoChrono = [];
   var layer = L.layerGroup();
   var map = L.map("map", { zoomControl: false }).setView([20, 0], 2);
   L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -70,69 +72,83 @@
     if (isNaN(d.getTime())) return "";
     return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
   }
-  function ymdLocal(d) {
-    var y = d.getFullYear();
-    var m = d.getMonth() + 1;
-    var day = d.getDate();
-    return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
-  }
   function pinDay(iso) {
     return iso ? String(iso).slice(0, 10) : "";
   }
+  function buildAutoChrono() {
+    var list = ((payload && payload.places) || []).filter(function (p) {
+      return p.kind === "automated" && pinDay(p.lastSeen || p.firstSeen);
+    });
+    list.sort(function (a, b) {
+      var da = pinDay(a.lastSeen || a.firstSeen);
+      var db = pinDay(b.lastSeen || b.firstSeen);
+      if (da !== db) return da < db ? -1 : 1;
+      var fa = pinDay(a.firstSeen) || da;
+      var fb = pinDay(b.firstSeen) || db;
+      if (fa !== fb) return fa < fb ? -1 : 1;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    autoChrono = list;
+  }
+  function visibleAutos() {
+    if (whenMode === "all") return autoChrono.slice();
+    var n = whenMode === "current" ? 1 : Math.max(1, Math.min(pastCount, autoChrono.length));
+    return autoChrono.slice(Math.max(0, autoChrono.length - n));
+  }
+  function sinceDay() {
+    var vis = visibleAutos();
+    if (!vis.length) return "";
+    return pinDay(vis[0].lastSeen || vis[0].firstSeen);
+  }
   function inWindow(iso) {
-    if (!rangeDays) return true;
+    if (whenMode === "all") return true;
     var day = pinDay(iso);
     if (!day) return false;
-    var now = new Date();
-    var cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (rangeDays - 1));
-    return day >= ymdLocal(cutoff);
+    var start = sinceDay();
+    return start ? day >= start : false;
   }
-  function rangeLabel() {
-    if (!rangeDays) return "all";
-    if (rangeDays === 1) return "today";
-    return rangeDays + " days";
+  function whenLabel() {
+    if (whenMode === "all") return "all";
+    var vis = visibleAutos();
+    var newest = vis.length ? pinDay(vis[vis.length - 1].lastSeen || vis[vis.length - 1].firstSeen) : "";
+    var oldest = vis.length ? pinDay(vis[0].lastSeen || vis[0].firstSeen) : "";
+    if (whenMode === "current") return newest ? "current " + newest : "current";
+    if (vis.length <= 1) return newest ? "current " + newest : "current";
+    return vis.length + " stops " + oldest + " to " + newest;
   }
-  function oldestSpanDays() {
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var oldest = null;
-    function consider(iso) {
-      var day = pinDay(iso);
-      if (!day) return;
-      var p = day.split("-");
-      var d = new Date(+p[0], +p[1] - 1, +p[2]);
-      if (isNaN(d.getTime())) return;
-      if (!oldest || d < oldest) oldest = d;
+  function headingDeg(a, b) {
+    var lat1 = a.latitude * Math.PI / 180;
+    var lat2 = b.latitude * Math.PI / 180;
+    var dLon = (b.longitude - a.longitude) * Math.PI / 180;
+    var y = Math.sin(dLon) * Math.cos(lat2);
+    var x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+    var deg = Math.atan2(y, x) * 180 / Math.PI;
+    return (deg + 360) % 360;
+  }
+  function drawRoute(stops, bounds) {
+    if (stops.length < 2) return;
+    var latlngs = stops.map(function (p) { return [p.latitude, p.longitude]; });
+    L.polyline(latlngs, { color: BEEN, weight: 3, opacity: 0.7 }).addTo(layer);
+    for (var i = 0; i < stops.length - 1; i++) {
+      var a = stops[i], b = stops[i + 1];
+      var deg = headingDeg(a, b);
+      var icon = L.divIcon({
+        className: "route-arrow",
+        html: "<div style=\"color:" + BEEN + ";font-size:18px;line-height:18px;transform:rotate(" + deg + "deg);text-shadow:0 0 3px #0b0e12\">" + "↑" + "</div>",
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      L.marker([b.latitude, b.longitude], { icon: icon, interactive: false, keyboard: false }).addTo(layer);
+      bounds.push([b.latitude, b.longitude]);
     }
-    ((payload && payload.places) || []).forEach(function (pl) { consider(pl.lastSeen || pl.firstSeen); });
-    photos.forEach(function (ph) { consider(ph.date); });
-    if (!oldest) return 1;
-    var n = Math.round((today - oldest) / 86400000) + 1;
-    return n < 1 ? 1 : n;
-  }
-  function syncRangeSlider() {
-    var sl = el("range-slider");
-    var v = +sl.value;
-    var mx = +sl.max;
-    rangeDays = (v >= mx) ? 0 : v;
-    sl.setAttribute("aria-valuenow", String(v));
-    sl.setAttribute("aria-valuetext", rangeLabel());
-  }
-  function wireRangeFromData() {
-    var sl = el("range-slider");
-    var mx = oldestSpanDays();
-    if (mx < 2) mx = 2;
-    sl.min = "1";
-    sl.max = String(mx);
-    sl.value = String(mx);
-    sl.setAttribute("aria-valuemin", "1");
-    sl.setAttribute("aria-valuemax", String(mx));
-    syncRangeSlider();
   }
   function matches(p) {
     if (p.kind === "saved" && !showSaved) return false;
-    if (p.kind === "automated" && !showBeen) return false;
-    if (!inWindow(p.lastSeen || p.firstSeen)) return false;
+    if (p.kind === "automated") {
+      if (!showBeen) return false;
+      var visIds = visibleAutos().map(function (x) { return x.id; });
+      if (visIds.indexOf(p.id) === -1) return false;
+    } else if (!inWindow(p.lastSeen || p.firstSeen)) return false;
     var q = query.trim().toLowerCase();
     if (!q) return true;
     return [p.name, p.city, p.kind].join(" ").toLowerCase().indexOf(q) !== -1;
@@ -143,8 +159,10 @@
     var bounds = [];
     places.forEach(function (p) {
       var color = p.kind === "automated" ? BEEN : SAVED;
+      var visAuto = p.kind === "automated" && visibleAutos();
+      var isHead = p.kind === "automated" && visAuto.length && p.id === visAuto[visAuto.length - 1].id;
       var m = L.circleMarker([p.latitude, p.longitude], {
-        radius: 7, color: color, weight: 2, fillColor: color, fillOpacity: 0.85
+        radius: isHead ? 9 : 7, color: color, weight: isHead ? 3 : 2, fillColor: color, fillOpacity: 0.85
       });
       var kind = p.kind === "automated" ? "Daily Snapshot" : "Saved Places";
       var html = "<b>" + esc(p.name) + "</b><div style=\"color:#93a3b1;font-size:13px;margin-top:4px\">"
@@ -175,7 +193,8 @@
         bounds.push([ph.latitude, ph.longitude]);
       });
     }
-    el("status").textContent = places.length + " places" + (nPhoto ? " · " + nPhoto + " photos" : "") + " · " + rangeLabel() + " · snapshot, not live GPS";
+    if (showBeen) drawRoute(visibleAutos().filter(function (p) { return matches(p); }), bounds);
+    el("status").textContent = places.length + " places" + (nPhoto ? " · " + nPhoto + " photos" : "") + " · " + whenLabel() + " · snapshot, not live GPS";
     return bounds;
   }
   function esc(s) {
@@ -186,10 +205,36 @@
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.classList.toggle("on", on);
   }
+  function pressWhen() {
+    press("tog-when-current", whenMode === "current");
+    press("tog-when-past", whenMode === "past");
+    press("tog-when-all", whenMode === "all");
+  }
   el("tog-saved").onclick = function () { showSaved = !showSaved; press("tog-saved", showSaved); draw(); };
   el("tog-been").onclick = function () { showBeen = !showBeen; press("tog-been", showBeen); draw(); };
   el("tog-photo").onclick = function () { showPhoto = !showPhoto; press("tog-photo", showPhoto); draw(); };
-  el("range-slider").oninput = function () { syncRangeSlider(); draw(); };
+  el("tog-when-current").onclick = function () {
+    whenMode = "current";
+    pastCount = 1;
+    pressWhen();
+    draw();
+  };
+  el("tog-when-past").onclick = function () {
+    if (whenMode !== "past") {
+      whenMode = "past";
+      pastCount = Math.min(2, autoChrono.length || 1);
+    } else {
+      pastCount = Math.min(pastCount + 1, autoChrono.length || 1);
+    }
+    pressWhen();
+    draw();
+  };
+  el("tog-when-all").onclick = function () {
+    whenMode = "all";
+    pastCount = autoChrono.length || 1;
+    pressWhen();
+    draw();
+  };
   el("q").oninput = function () { query = el("q").value; draw(); };
   Promise.all([
     fetch("places.json").then(function (r) { return r.json(); }),
@@ -197,7 +242,10 @@
   ]).then(function (pair) {
     payload = pair[0];
     photos = (pair[1] && pair[1].photos) ? pair[1].photos : [];
-    wireRangeFromData();
+    buildAutoChrono();
+    whenMode = "current";
+    pastCount = 1;
+    pressWhen();
     var bounds = draw();
     if (bounds.length) map.fitBounds(bounds, { padding: [48, 80], maxZoom: 10 });
   }).catch(function (err) {
