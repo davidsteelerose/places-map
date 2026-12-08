@@ -18,8 +18,9 @@
   .chip.saved { color:var(--saved); }
   .chip.been { color:var(--been); }
   .chip.photo { color:var(--photo); }
-  .chip.range { color:var(--dim); }
-  .chip.range.on { color:var(--ink); }
+  .range-row { width:100%; gap:10px; }
+  .range-end { color:var(--dim); font-size:13px; flex:0 0 auto; }
+  #range-slider { flex:1 1 120px; min-width:80px; accent-color:var(--been); height:28px; }
   #bar .row + .row { margin-top:6px; }
   .popup-photo { width:100%; max-width:240px; height:auto; border-radius:8px; display:block; margin-top:8px; }
   #q { flex:1 1 140px; min-width:120px; background:#0b0e12; color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:8px 10px; font:inherit; font-size:16px; }
@@ -40,10 +41,10 @@
     <button type="button" class="chip photo on" id="tog-photo" aria-pressed="true">Photos</button>
     <input id="q" type="search" placeholder="Search a city or name" autocomplete="off">
   </div>
-  <div class="row" role="group" aria-label="When">
-    <button type="button" class="chip range" id="tog-range-2d" aria-pressed="false">Last 2 Days</button>
-    <button type="button" class="chip range" id="tog-range-90" aria-pressed="false">90 Days</button>
-    <button type="button" class="chip range on" id="tog-range-all" aria-pressed="true">All</button>
+  <div class="row range-row" role="group" aria-label="When">
+    <span class="range-end">Today</span>
+    <input id="range-slider" type="range" min="1" max="2" value="2" aria-valuemin="1" aria-valuemax="2" aria-valuenow="2" aria-valuetext="All">
+    <span class="range-end">All</span>
   </div>
   <div id="status">Loading…</div>
 </div>
@@ -54,7 +55,6 @@
   var SAVED = "#ffd166", BEEN = "#5aa9e6", PHOTO = "#e07a5f";
   var showSaved = true, showBeen = true, showPhoto = true, query = "", payload = null, photos = [];
   var rangeDays = 0;
-  var RANGE_IDS = { 2: "tog-range-2d", 90: "tog-range-90", 0: "tog-range-all" };
   var layer = L.layerGroup();
   var map = L.map("map", { zoomControl: false }).setView([20, 0], 2);
   L.control.zoom({ position: "bottomright" }).addTo(map);
@@ -88,9 +88,46 @@
     return day >= ymdLocal(cutoff);
   }
   function rangeLabel() {
-    if (rangeDays === 2) return "last 2 days";
-    if (rangeDays === 90) return "90 days";
-    return "all";
+    if (!rangeDays) return "all";
+    if (rangeDays === 1) return "today";
+    return rangeDays + " days";
+  }
+  function oldestSpanDays() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var oldest = null;
+    function consider(iso) {
+      var day = pinDay(iso);
+      if (!day) return;
+      var p = day.split("-");
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (isNaN(d.getTime())) return;
+      if (!oldest || d < oldest) oldest = d;
+    }
+    ((payload && payload.places) || []).forEach(function (pl) { consider(pl.lastSeen || pl.firstSeen); });
+    photos.forEach(function (ph) { consider(ph.date); });
+    if (!oldest) return 1;
+    var n = Math.round((today - oldest) / 86400000) + 1;
+    return n < 1 ? 1 : n;
+  }
+  function syncRangeSlider() {
+    var sl = el("range-slider");
+    var v = +sl.value;
+    var mx = +sl.max;
+    rangeDays = (v >= mx) ? 0 : v;
+    sl.setAttribute("aria-valuenow", String(v));
+    sl.setAttribute("aria-valuetext", rangeLabel());
+  }
+  function wireRangeFromData() {
+    var sl = el("range-slider");
+    var mx = oldestSpanDays();
+    if (mx < 2) mx = 2;
+    sl.min = "1";
+    sl.max = String(mx);
+    sl.value = String(mx);
+    sl.setAttribute("aria-valuemin", "1");
+    sl.setAttribute("aria-valuemax", String(mx));
+    syncRangeSlider();
   }
   function matches(p) {
     if (p.kind === "saved" && !showSaved) return false;
@@ -152,14 +189,7 @@
   el("tog-saved").onclick = function () { showSaved = !showSaved; press("tog-saved", showSaved); draw(); };
   el("tog-been").onclick = function () { showBeen = !showBeen; press("tog-been", showBeen); draw(); };
   el("tog-photo").onclick = function () { showPhoto = !showPhoto; press("tog-photo", showPhoto); draw(); };
-  function setRange(days) {
-    rangeDays = days;
-    [2, 90, 0].forEach(function (d) { press(RANGE_IDS[d], d === rangeDays); });
-    draw();
-  }
-  el("tog-range-2d").onclick = function () { setRange(2); };
-  el("tog-range-90").onclick = function () { setRange(90); };
-  el("tog-range-all").onclick = function () { setRange(0); };
+  el("range-slider").oninput = function () { syncRangeSlider(); draw(); };
   el("q").oninput = function () { query = el("q").value; draw(); };
   Promise.all([
     fetch("places.json").then(function (r) { return r.json(); }),
@@ -167,6 +197,7 @@
   ]).then(function (pair) {
     payload = pair[0];
     photos = (pair[1] && pair[1].photos) ? pair[1].photos : [];
+    wireRangeFromData();
     var bounds = draw();
     if (bounds.length) map.fitBounds(bounds, { padding: [48, 80], maxZoom: 10 });
   }).catch(function (err) {
