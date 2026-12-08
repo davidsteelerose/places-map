@@ -238,6 +238,27 @@
       "latitude": 43.402936,
       "longitude": -8.169517,
       "date": "2025-06-14"
+    },
+    {
+      "id": "ph_59ae908505eeb0e0",
+      "file": "photos/ph_59ae908505eeb0e0.jpg",
+      "latitude": -45.857922,
+      "longitude": 170.522383,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "ph_43f9e774d4d92313",
+      "file": "photos/ph_43f9e774d4d92313.jpg",
+      "latitude": -42.458844,
+      "longitude": 171.200669,
+      "date": "2026-12-08"
+    },
+    {
+      "id": "ph_68ea2b7a6092c722",
+      "file": "photos/ph_68ea2b7a6092c722.jpg",
+      "latitude": -42.458889,
+      "longitude": 171.200425,
+      "date": "2026-12-08"
     }
   ]
 }
