@@ -1,8 +1,8 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-08T21:15:06.182Z",
+  "lastEntryAt": "2026-12-09T16:08:34.110Z",
   "counts": {
-    "saved": 106,
+    "saved": 107,
     "automated": 73
   },
   "places": [
@@ -1065,6 +1065,16 @@
       "longitude": 172.05014,
       "firstSeen": "2026-12-08",
       "lastSeen": "2026-12-08"
+    },
+    {
+      "id": "sp_83f2628486f9da6c",
+      "kind": "saved",
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": -40.85993,
+      "longitude": 172.80582,
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09"
     },
     {
       "id": "wb_d0f1bac828b1c256",
