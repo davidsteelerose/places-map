@@ -68,6 +68,12 @@
   function el(id) { return document.getElementById(id); }
   function fmtDay(iso) {
     if (!iso) return "";
+    var s = String(iso);
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      var local = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return local.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
