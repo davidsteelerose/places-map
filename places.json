@@ -2,8 +2,8 @@
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
   "lastEntryAt": "2026-12-13T01:27:15.392Z",
   "counts": {
-    "saved": 108,
-    "automated": 75
+    "saved": 102,
+    "automated": 88
   },
   "places": [
     {
@@ -14,7 +14,7 @@
       "latitude": 40.61173,
       "longitude": -111.80707,
       "firstSeen": "2026-03-20",
-      "lastSeen": "2026-03-21"
+      "lastSeen": "2026-03-20"
     },
     {
       "id": "sp_e2a3b8b8e56c3e0a",
@@ -27,12 +27,12 @@
       "lastSeen": "2026-03-20"
     },
     {
-      "id": "sp_e6133f6545b0dd05",
+      "id": "sp_f47ec45e66540834",
       "kind": "saved",
       "name": "Durham",
       "city": "Durham",
-      "latitude": 35.97472,
-      "longitude": -78.93573,
+      "latitude": 35.97898,
+      "longitude": -78.93826,
       "firstSeen": "2026-03-23",
       "lastSeen": "2026-03-23"
     },
@@ -91,18 +91,18 @@
       "kind": "saved",
       "name": "White Springs",
       "city": "White Springs",
-      "latitude": 30.33457,
-      "longitude": -82.7719,
+      "latitude": 30.33465,
+      "longitude": -82.77137,
       "firstSeen": "2026-03-26",
-      "lastSeen": "2026-03-28"
+      "lastSeen": "2026-03-26"
     },
     {
       "id": "sp_19e70cbe68082090",
       "kind": "saved",
       "name": "White Springs",
       "city": "White Springs",
-      "latitude": 30.33358,
-      "longitude": -82.77131,
+      "latitude": 30.33357,
+      "longitude": -82.77104,
       "firstSeen": "2026-03-28",
       "lastSeen": "2026-03-28"
     },
@@ -113,16 +113,6 @@
       "city": "Hamilton County",
       "latitude": 30.34686,
       "longitude": -82.84853,
-      "firstSeen": "2026-03-29",
-      "lastSeen": "2026-03-29"
-    },
-    {
-      "id": "sp_646f60b8a6a05540",
-      "kind": "saved",
-      "name": "Woods Ferry",
-      "city": "Suwannee River Trail",
-      "latitude": 30.35352,
-      "longitude": -82.8525,
       "firstSeen": "2026-03-29",
       "lastSeen": "2026-03-29"
     },
@@ -177,16 +167,6 @@
       "lastSeen": "2026-04-01"
     },
     {
-      "id": "sp_05e6db776aa92ac1",
-      "kind": "saved",
-      "name": "CR 251",
-      "city": "Chancey",
-      "latitude": 30.22431,
-      "longitude": -83.25593,
-      "firstSeen": "2026-04-01",
-      "lastSeen": "2026-04-01"
-    },
-    {
       "id": "sp_87980824a484bb2a",
       "kind": "saved",
       "name": "Lafayette County",
@@ -207,16 +187,6 @@
       "lastSeen": "2026-04-02"
     },
     {
-      "id": "sp_e3a9f77ac9079872",
-      "kind": "saved",
-      "name": "Suwannee County",
-      "city": "Suwannee County",
-      "latitude": 30.0639,
-      "longitude": -83.02354,
-      "firstSeen": "2026-04-03",
-      "lastSeen": "2026-04-03"
-    },
-    {
       "id": "sp_09b64678c721cb42",
       "kind": "saved",
       "name": "Laf718972 Spring",
@@ -233,16 +203,6 @@
       "city": "Branford",
       "latitude": 29.95246,
       "longitude": -82.92537,
-      "firstSeen": "2026-04-04",
-      "lastSeen": "2026-04-04"
-    },
-    {
-      "id": "sp_c857d8e1531837cd",
-      "kind": "saved",
-      "name": "US 129",
-      "city": "Sandy Point",
-      "latitude": 29.9398,
-      "longitude": -82.85538,
       "firstSeen": "2026-04-04",
       "lastSeen": "2026-04-04"
     },
@@ -271,8 +231,8 @@
       "kind": "saved",
       "name": "Fanning Springs",
       "city": "Fanning Springs",
-      "latitude": 29.58786,
-      "longitude": -82.93654,
+      "latitude": 29.58788,
+      "longitude": -82.93586,
       "firstSeen": "2026-04-06",
       "lastSeen": "2026-04-06"
     },
@@ -311,10 +271,10 @@
       "kind": "saved",
       "name": "Gainesville",
       "city": "Gainesville",
-      "latitude": 29.63768,
-      "longitude": -82.47208,
+      "latitude": 29.63767,
+      "longitude": -82.47209,
       "firstSeen": "2026-04-07",
-      "lastSeen": "2026-04-12"
+      "lastSeen": "2026-04-10"
     },
     {
       "id": "sp_2204dfee691aed1c",
@@ -323,16 +283,6 @@
       "city": "Alachua County",
       "latitude": 29.60329,
       "longitude": -82.29959,
-      "firstSeen": "2026-04-09",
-      "lastSeen": "2026-04-09"
-    },
-    {
-      "id": "sp_dc4dfb55cd4fccbb",
-      "kind": "saved",
-      "name": "Town of Tioga",
-      "city": "Town of Tioga",
-      "latitude": 29.65564,
-      "longitude": -82.48284,
       "firstSeen": "2026-04-09",
       "lastSeen": "2026-04-09"
     },
@@ -351,8 +301,8 @@
       "kind": "saved",
       "name": "Saint Augustine Shores",
       "city": "Saint Augustine Shores",
-      "latitude": 29.8106,
-      "longitude": -81.29383,
+      "latitude": 29.81046,
+      "longitude": -81.29366,
       "firstSeen": "2026-04-12",
       "lastSeen": "2026-04-22"
     },
@@ -707,12 +657,12 @@
       "lastSeen": "2026-09-29"
     },
     {
-      "id": "sp_8137df44b9591708",
+      "id": "sp_456db1be5b1916f4",
       "kind": "saved",
-      "name": "Macon County",
-      "city": "Macon County",
-      "latitude": 35.07167,
-      "longitude": -83.50091,
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": 35.06776,
+      "longitude": -83.49996,
       "firstSeen": "2026-10-19",
       "lastSeen": "2026-10-19"
     },
@@ -735,16 +685,6 @@
       "longitude": -76.70114,
       "firstSeen": "2026-10-26",
       "lastSeen": "2026-10-26"
-    },
-    {
-      "id": "sp_041aae76966e2e46",
-      "kind": "saved",
-      "name": "Asheville",
-      "city": "Asheville",
-      "latitude": 35.58011,
-      "longitude": -82.52559,
-      "firstSeen": "2026-11-06",
-      "lastSeen": "2026-11-06"
     },
     {
       "id": "sp_040cdf37ccbd8bdd",
@@ -1067,13 +1007,13 @@
       "lastSeen": "2026-12-08"
     },
     {
-      "id": "sp_83f2628486f9da6c",
+      "id": "sp_1777db4543c93f01",
       "kind": "saved",
-      "name": "Warn & Associates",
-      "city": "T\u0101kaka",
-      "latitude": -40.85991,
-      "longitude": 172.80584,
-      "firstSeen": "2026-12-09",
+      "name": "Saved Places",
+      "city": "Saved Places",
+      "latitude": -40.86208,
+      "longitude": 172.80667,
+      "firstSeen": "2026-12-10",
       "lastSeen": "2026-12-10"
     },
     {
@@ -1085,6 +1025,126 @@
       "longitude": 170.36661,
       "firstSeen": "2026-12-13",
       "lastSeen": "2026-12-13"
+    },
+    {
+      "id": "wb_70a7f48b9c86057b",
+      "kind": "automated",
+      "name": "Cottonwood Heights",
+      "city": "Utah",
+      "latitude": 40.61246,
+      "longitude": -111.80724,
+      "firstSeen": "2026-03-21",
+      "lastSeen": "2026-03-21"
+    },
+    {
+      "id": "wb_a304fdd64428f4de",
+      "kind": "automated",
+      "name": "Durham",
+      "city": "Durham",
+      "latitude": 35.97819,
+      "longitude": -78.93371,
+      "firstSeen": "2026-03-23",
+      "lastSeen": "2026-05-07"
+    },
+    {
+      "id": "wb_9d96bd5e278485bc",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "White Springs",
+      "latitude": 30.33169,
+      "longitude": -82.76836,
+      "firstSeen": "2026-03-27",
+      "lastSeen": "2026-03-28"
+    },
+    {
+      "id": "wb_f966b863a5186d19",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Suwannee River Trail",
+      "latitude": 30.3539,
+      "longitude": -82.85597,
+      "firstSeen": "2026-03-29",
+      "lastSeen": "2026-03-29"
+    },
+    {
+      "id": "wb_d3ae214c6921429a",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Chancey",
+      "latitude": 30.22624,
+      "longitude": -83.25713,
+      "firstSeen": "2026-04-01",
+      "lastSeen": "2026-04-01"
+    },
+    {
+      "id": "wb_6d01469b1b273259",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Hal Adams Bridge",
+      "latitude": 30.09684,
+      "longitude": -83.16862,
+      "firstSeen": "2026-04-02",
+      "lastSeen": "2026-04-02"
+    },
+    {
+      "id": "wb_957848f5c77fb04b",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Suwannee County",
+      "latitude": 30.06247,
+      "longitude": -83.02649,
+      "firstSeen": "2026-04-03",
+      "lastSeen": "2026-04-03"
+    },
+    {
+      "id": "wb_86a95bee51904fa6",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Sandy Point",
+      "latitude": 29.94205,
+      "longitude": -82.85838,
+      "firstSeen": "2026-04-04",
+      "lastSeen": "2026-04-04"
+    },
+    {
+      "id": "wb_a42d715bca11d897",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Fanning Springs",
+      "latitude": 29.58842,
+      "longitude": -82.93391,
+      "firstSeen": "2026-04-06",
+      "lastSeen": "2026-04-06"
+    },
+    {
+      "id": "wb_8b1c2540158bf770",
+      "kind": "automated",
+      "name": "Gainesville",
+      "city": "Gainesville",
+      "latitude": 29.63824,
+      "longitude": -82.46921,
+      "firstSeen": "2026-04-07",
+      "lastSeen": "2026-04-12"
+    },
+    {
+      "id": "wb_a0048cbecbc7e494",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Town of Tioga",
+      "latitude": 29.65432,
+      "longitude": -82.48234,
+      "firstSeen": "2026-04-09",
+      "lastSeen": "2026-04-09"
+    },
+    {
+      "id": "wb_8be83f6d84cf9a71",
+      "kind": "automated",
+      "name": "Saint Augustine Shores",
+      "city": "Saint Augustine Shores",
+      "latitude": 29.80905,
+      "longitude": -81.29531,
+      "firstSeen": "2026-04-13",
+      "lastSeen": "2026-04-14"
     },
     {
       "id": "wb_d0f1bac828b1c256",
@@ -1155,16 +1215,6 @@
       "longitude": -80.89128,
       "firstSeen": "2026-05-01",
       "lastSeen": "2026-05-01"
-    },
-    {
-      "id": "wb_334c2c714852373f",
-      "kind": "automated",
-      "name": "Durham",
-      "city": "Durham",
-      "latitude": 35.97923,
-      "longitude": -78.93493,
-      "firstSeen": "2026-05-07",
-      "lastSeen": "2026-05-07"
     },
     {
       "id": "wb_16a038a923d03f39",
@@ -1617,6 +1667,16 @@
       "lastSeen": "2026-10-17"
     },
     {
+      "id": "wb_4769fc5fb7d12ee1",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Daily Snapshot",
+      "latitude": 35.06754,
+      "longitude": -83.49802,
+      "firstSeen": "2026-10-19",
+      "lastSeen": "2026-10-19"
+    },
+    {
       "id": "wb_d13648505c9905c8",
       "kind": "automated",
       "name": "Gilkey",
@@ -1655,6 +1715,16 @@
       "longitude": -78.93574,
       "firstSeen": "2026-10-30",
       "lastSeen": "2026-10-30"
+    },
+    {
+      "id": "wb_d92c44a594e6461f",
+      "kind": "automated",
+      "name": "Daily Snapshot",
+      "city": "Daily Snapshot",
+      "latitude": 35.58189,
+      "longitude": -82.52453,
+      "firstSeen": "2026-11-06",
+      "lastSeen": "2026-11-06"
     },
     {
       "id": "wb_6308389533e5be57",
@@ -1817,13 +1887,13 @@
       "lastSeen": "2026-12-08"
     },
     {
-      "id": "wb_539dca697f289885",
+      "id": "wb_dbd030dd34d12a4b",
       "kind": "automated",
-      "name": "T\u0101kaka",
-      "city": "T\u0101kaka",
-      "latitude": -40.85675,
-      "longitude": 172.80745,
-      "firstSeen": "2026-12-10",
+      "name": "Daily Snapshot",
+      "city": "Daily Snapshot",
+      "latitude": -40.862,
+      "longitude": 172.80902,
+      "firstSeen": "2026-12-09",
       "lastSeen": "2026-12-10"
     },
     {
