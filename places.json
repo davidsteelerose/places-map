@@ -1,8 +1,8 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-10T16:00:02.572Z",
+  "lastEntryAt": "2026-12-13T01:27:15.392Z",
   "counts": {
-    "saved": 107,
+    "saved": 109,
     "automated": 74
   },
   "places": [
@@ -1075,6 +1075,26 @@
       "longitude": 172.80584,
       "firstSeen": "2026-12-09",
       "lastSeen": "2026-12-10"
+    },
+    {
+      "id": "sp_4b6cf072fdcbce7e",
+      "kind": "saved",
+      "name": "M\u0101rahau",
+      "city": "M\u0101rahau",
+      "latitude": -41.01746,
+      "longitude": 172.98626,
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13"
+    },
+    {
+      "id": "sp_cd7ed928a9121d0e",
+      "kind": "saved",
+      "name": "Whataroa",
+      "city": "Whataroa",
+      "latitude": -43.26226,
+      "longitude": 170.36661,
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13"
     },
     {
       "id": "wb_d0f1bac828b1c256",
