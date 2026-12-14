@@ -1,9 +1,9 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-13T01:27:15.392Z",
+  "lastEntryAt": "2026-12-13T16:00:02.610Z",
   "counts": {
     "saved": 107,
-    "automated": 79
+    "automated": 80
   },
   "places": [
     {
@@ -1865,6 +1865,16 @@
       "longitude": 172.98908,
       "firstSeen": "2026-12-12",
       "lastSeen": "2026-12-12"
+    },
+    {
+      "id": "wb_91fd08a38adc76bb",
+      "kind": "automated",
+      "name": "Whataroa",
+      "city": "Whataroa",
+      "latitude": -43.26148,
+      "longitude": 170.36105,
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13"
     }
   ]
 }
