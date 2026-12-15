@@ -1,9 +1,9 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-13T16:00:02.610Z",
+  "lastEntryAt": "2026-12-14T16:00:32.227Z",
   "counts": {
     "saved": 107,
-    "automated": 80
+    "automated": 81
   },
   "places": [
     {
@@ -1875,6 +1875,16 @@
       "longitude": 170.36105,
       "firstSeen": "2026-12-13",
       "lastSeen": "2026-12-13"
+    },
+    {
+      "id": "wb_2ca518516fe7e31f",
+      "kind": "automated",
+      "name": "Old Coach Road Track",
+      "city": "Fiordland Community",
+      "latitude": -45.5612,
+      "longitude": 167.60594,
+      "firstSeen": "2026-12-14",
+      "lastSeen": "2026-12-14"
     }
   ]
 }
