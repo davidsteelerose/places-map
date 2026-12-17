@@ -1,9 +1,9 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-14T16:00:32.227Z",
+  "lastEntryAt": "2026-12-16T16:00:02.744Z",
   "counts": {
     "saved": 107,
-    "automated": 81
+    "automated": 83
   },
   "places": [
     {
@@ -1885,6 +1885,26 @@
       "longitude": 167.60594,
       "firstSeen": "2026-12-14",
       "lastSeen": "2026-12-14"
+    },
+    {
+      "id": "wb_ad49844ee4cdec2c",
+      "kind": "automated",
+      "name": "Southland",
+      "city": "Southland",
+      "latitude": -45.25146,
+      "longitude": 167.16706,
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16"
+    },
+    {
+      "id": "wb_3bbcc3fd5d19d33f",
+      "kind": "automated",
+      "name": "W\u0101naka",
+      "city": "W\u0101naka",
+      "latitude": -44.6871,
+      "longitude": 169.12939,
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16"
     }
   ]
 }
