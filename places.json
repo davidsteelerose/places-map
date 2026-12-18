@@ -1,9 +1,9 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-16T16:00:02.744Z",
+  "lastEntryAt": "2026-12-17T16:00:09.275Z",
   "counts": {
     "saved": 107,
-    "automated": 83
+    "automated": 84
   },
   "places": [
     {
@@ -1905,6 +1905,16 @@
       "longitude": 169.12939,
       "firstSeen": "2026-12-16",
       "lastSeen": "2026-12-16"
+    },
+    {
+      "id": "wb_94c23ab4854ca85c",
+      "kind": "automated",
+      "name": "Twizel",
+      "city": "Twizel",
+      "latitude": -44.25128,
+      "longitude": 170.0866,
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17"
     }
   ]
 }
