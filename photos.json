@@ -336,6 +336,48 @@
       "latitude": -41.034797,
       "longitude": 172.900147,
       "date": "2026-12-12"
+    },
+    {
+      "id": "ph_95ede9722c55f5e1",
+      "file": "photos/ph_95ede9722c55f5e1.jpg",
+      "latitude": -45.282792,
+      "longitude": 167.088669,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "ph_a53287bdd6e07162",
+      "file": "photos/ph_a53287bdd6e07162.jpg",
+      "latitude": -45.2528,
+      "longitude": 167.168869,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "ph_fac9422987826281",
+      "file": "photos/ph_fac9422987826281.jpg",
+      "latitude": -45.252381,
+      "longitude": 167.169006,
+      "date": "2026-12-15"
+    },
+    {
+      "id": "ph_7a09050324277053",
+      "file": "photos/ph_7a09050324277053.jpg",
+      "latitude": -43.68885,
+      "longitude": 170.103669,
+      "date": "2026-12-17"
+    },
+    {
+      "id": "ph_871b54aab91125b6",
+      "file": "photos/ph_871b54aab91125b6.jpg",
+      "latitude": -31.423956,
+      "longitude": 152.914047,
+      "date": "2026-12-22"
+    },
+    {
+      "id": "ph_0f47d5916ece95c3",
+      "file": "photos/ph_0f47d5916ece95c3.jpg",
+      "latitude": -31.42395,
+      "longitude": 152.914047,
+      "date": "2026-12-22"
     }
   ]
 }
