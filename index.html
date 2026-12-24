@@ -203,6 +203,19 @@
     el("status").textContent = places.length + " places" + (nPhoto ? " · " + nPhoto + " photos" : "") + " · " + whenLabel() + " · snapshot, not live GPS";
     return bounds;
   }
+  function fitShown(bounds, all) {
+    var focus = bounds;
+    if (!all && whenMode === "past") {
+      var vis = visibleAutos().filter(function (p) { return matches(p); });
+      var head = vis.length ? vis[vis.length - 1] : null;
+      if (head) focus = [[head.latitude, head.longitude]];
+    }
+    if (focus.length === 1) {
+      map.setView(focus[0], 10);
+    } else if (focus.length) {
+      map.fitBounds(focus, { padding: [48, 80], maxZoom: 10 });
+    }
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
@@ -223,7 +236,7 @@
     whenMode = "current";
     pastCount = 1;
     pressWhen();
-    draw();
+    fitShown(draw(), true);
   };
   el("tog-when-past").onclick = function () {
     if (whenMode !== "past") {
@@ -233,13 +246,13 @@
       pastCount = Math.min(pastCount + 1, autoChrono.length || 1);
     }
     pressWhen();
-    draw();
+    fitShown(draw(), false);
   };
   el("tog-when-all").onclick = function () {
     whenMode = "all";
     pastCount = autoChrono.length || 1;
     pressWhen();
-    draw();
+    fitShown(draw(), true);
   };
   el("q").oninput = function () { query = el("q").value; draw(); };
   Promise.all([
@@ -253,7 +266,7 @@
     pastCount = 1;
     pressWhen();
     var bounds = draw();
-    if (bounds.length) map.fitBounds(bounds, { padding: [48, 80], maxZoom: 10 });
+    fitShown(bounds, true);
   }).catch(function (err) {
     el("status").textContent = "Could not load places: " + err;
   });
