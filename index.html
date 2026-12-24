@@ -10,7 +10,7 @@
   :root { --bg:#0f1216; --panel:#171c22; --line:#26303a; --ink:#e8eef4; --dim:#93a3b1; --saved:#ffd166; --been:#5aa9e6; --photo:#e07a5f; }
   * { box-sizing: border-box; }
   html, body { height:100%; margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,-apple-system,sans-serif; }
-  #bar { position:absolute; z-index:500; left:10px; right:10px; top:10px; background:color-mix(in srgb, var(--panel) 78%, transparent); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  #bar { position:absolute; z-index:500; left:10px; top:10px; width:max-content; max-width:calc(100% - 20px); background:color-mix(in srgb, var(--panel) 78%, transparent); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
   h1 { font-size:16px; margin:0 0 6px; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .chip { border:1px solid var(--line); background:#131820; color:var(--ink); border-radius:999px; padding:7px 11px; font:inherit; font-size:14px; }
