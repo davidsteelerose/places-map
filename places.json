@@ -1,6 +1,6 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-22T16:00:04.534Z",
+  "lastEntryAt": "2026-12-23T16:00:04.219Z",
   "counts": {
     "saved": 107,
     "automated": 85
@@ -1921,10 +1921,10 @@
       "kind": "automated",
       "name": "Australia",
       "city": "Australia",
-      "latitude": -31.39949,
+      "latitude": -31.3995,
       "longitude": 152.85842,
       "firstSeen": "2026-12-20",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     }
   ]
 }
