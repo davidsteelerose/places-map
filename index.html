@@ -10,14 +10,11 @@
   :root { --bg:#0f1216; --panel:#171c22; --line:#26303a; --ink:#e8eef4; --dim:#93a3b1; --saved:#ffd166; --been:#5aa9e6; --photo:#e07a5f; }
   * { box-sizing: border-box; }
   html, body { height:100%; margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,-apple-system,sans-serif; }
-  #bar { position:absolute; z-index:500; left:10px; right:10px; top:10px; background:color-mix(in srgb, var(--panel) 92%, transparent); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  #bar { position:absolute; z-index:500; left:10px; right:10px; top:10px; background:color-mix(in srgb, var(--panel) 78%, transparent); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
   h1 { font-size:16px; margin:0 0 6px; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .chip { border:1px solid var(--line); background:#131820; color:var(--ink); border-radius:999px; padding:7px 11px; font:inherit; font-size:14px; }
   .chip.on { border-color:currentColor; }
-  .chip.saved { color:var(--saved); }
-  .chip.been { color:var(--been); }
-  .chip.photo { color:var(--photo); }
   .chip.when { color:var(--dim); }
   .chip.when.on { color:var(--ink); }
   .leaflet-div-icon.route-arrow { background:transparent; border:none; }
@@ -35,11 +32,6 @@
 <body>
 <div id="bar">
   <h1>David's Places</h1>
-  <div class="row">
-    <button type="button" class="chip saved on" id="tog-saved" aria-pressed="true">Saved</button>
-    <button type="button" class="chip been on" id="tog-been" aria-pressed="true">Daily Snapshot</button>
-    <button type="button" class="chip photo on" id="tog-photo" aria-pressed="true">Photos</button>
-  </div>
   <div class="row" role="group" aria-label="When">
     <button type="button" class="chip when on" id="tog-when-current" aria-pressed="true">Current</button>
     <button type="button" class="chip when" id="tog-when-past" aria-pressed="false">Past</button>
@@ -52,7 +44,7 @@
 <script>
 (function () {
   var SAVED = "#ffd166", BEEN = "#5aa9e6", PHOTO = "#e07a5f";
-  var showSaved = true, showBeen = true, showPhoto = true, payload = null, photos = [];
+  var payload = null, photos = [];
   var whenMode = "current";
   var pastCount = 1;
   var autoChrono = [];
@@ -148,9 +140,7 @@
     }
   }
   function matches(p) {
-    if (p.kind === "saved" && !showSaved) return false;
     if (p.kind === "automated") {
-      if (!showBeen) return false;
       var visIds = visibleAutos().map(function (x) { return x.id; });
       if (visIds.indexOf(p.id) === -1) return false;
     } else if (!inWindow(p.lastSeen || p.firstSeen)) return false;
@@ -197,8 +187,7 @@
       bounds.push([p.latitude, p.longitude]);
     });
     var nPhoto = 0;
-    if (showPhoto) {
-      photos.forEach(function (ph) {
+    photos.forEach(function (ph) {
         if (!inWindow(ph.date)) return;
         nPhoto += 1;
         var m = L.marker([ph.latitude, ph.longitude], { icon: cameraIcon() });
@@ -210,9 +199,8 @@
         m.bindPopup(html, { maxWidth: 260 });
         m.addTo(layer);
         bounds.push([ph.latitude, ph.longitude]);
-      });
-    }
-    if (showBeen) drawRoute(visibleAutos().filter(function (p) { return matches(p); }), bounds);
+    });
+    drawRoute(visibleAutos().filter(function (p) { return matches(p); }), bounds);
     el("status").textContent = places.length + " places" + (nPhoto ? " · " + nPhoto + " photos" : "") + " · " + whenLabel() + " · snapshot, not live GPS";
     return bounds;
   }
@@ -242,9 +230,6 @@
     press("tog-when-past", whenMode === "past");
     press("tog-when-all", whenMode === "all");
   }
-  el("tog-saved").onclick = function () { showSaved = !showSaved; press("tog-saved", showSaved); draw(); };
-  el("tog-been").onclick = function () { showBeen = !showBeen; press("tog-been", showBeen); draw(); };
-  el("tog-photo").onclick = function () { showPhoto = !showPhoto; press("tog-photo", showPhoto); draw(); };
   el("tog-when-current").onclick = function () {
     whenMode = "current";
     pastCount = 1;
