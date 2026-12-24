@@ -207,8 +207,8 @@
     var focus = bounds;
     if (!all && whenMode === "past") {
       var vis = visibleAutos().filter(function (p) { return matches(p); });
-      var head = vis.length ? vis[vis.length - 1] : null;
-      if (head) focus = [[head.latitude, head.longitude]];
+      var stop = vis.length ? vis[0] : null;
+      if (stop) focus = [[stop.latitude, stop.longitude]];
     }
     if (focus.length === 1) {
       map.setView(focus[0], 10);
