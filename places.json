@@ -1,6 +1,6 @@
 {
   "note": "City-level snapshot for friends. Approximate pins, no streets, no notes, not a live GPS feed.",
-  "lastEntryAt": "2026-12-30T16:00:04.451Z",
+  "lastEntryAt": "2026-12-31T16:00:03.007Z",
   "counts": {
     "saved": 107,
     "automated": 85
@@ -1924,7 +1924,7 @@
       "latitude": -31.39949,
       "longitude": 152.85846,
       "firstSeen": "2026-12-20",
-      "lastSeen": "2026-12-30"
+      "lastSeen": "2026-12-31"
     }
   ]
 }
